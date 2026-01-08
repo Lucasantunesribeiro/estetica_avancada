@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 24 40% 98%;
+  --foreground: 345 10% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 345 10% 20%;
+  --muted: 20 25% 95%;
+  --muted-foreground: 345 8% 45%;
+  --accent: 345 65% 88%;
+  --accent-foreground: 345 15% 25%;
+  --border: 20 15% 90%;
+  --ring: 345 50% 70%;
+  --gold: 36 50% 70%;
+  --rose: 345 75% 92%;
+  --rose-dark: 345 60% 65%;
+  --nude: 25 30% 92%;
+  --radius: 12px;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+::selection {
+  background: color-mix(in srgb, hsl(var(--gold)) 35%, white);
+}
+
+@layer components {
+  .section {
+    @apply py-20 lg:py-28;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-light leading-tight text-foreground tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .section-kicker {
+    @apply text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-border/40 bg-card shadow-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-to-r from-rose-dark to-rose-dark/90 hover:from-rose-dark/90 hover:to-rose-dark text-white font-medium px-8 py-4 rounded-full transition-all shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-nude text-foreground font-medium px-8 py-4 rounded-full transition-all border-2 border-border hover:border-rose-dark/30;
+  }
+}
